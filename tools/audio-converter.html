@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GDT 音频工具：批量上传音频文件，选择目标格式后在浏览器本地转换并下载。"
+    />
+    <title>音频格式转换器 | GameDevTool</title>
+    <link rel="preload" href="../font/ZLabsRoundPix_12px_M_CN.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="site-shell tool-shell">
+      <header class="site-header" id="top">
+        <div class="tool-header-left">
+          <a class="back-home" href="../index.html#top" aria-label="返回首页">返回首页</a>
+          <a class="brand" href="../index.html#top" aria-label="返回 GameDevTool 首页">
+            <span class="brand-mark">GDT</span>
+            <span class="brand-text">
+              <strong>GameDevTool</strong>
+              <small>音频工具</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="site-nav" aria-label="工具导航">
+          <a href="../index.html#tools">工具中心</a>
+          <a href="#tool-data">工具数据</a>
+        </nav>
+      </header>
+
+      <main class="splitter-page audio-page">
+        <section class="tool-hero" aria-labelledby="audio-converter-title">
+          <div>
+            <p class="eyebrow">音频工具</p>
+            <h1 id="audio-converter-title">音频格式转换器</h1>
+            <p>
+              批量上传音频，选择目标格式后在浏览器本地转换。无需预览，适合快速整理游戏音效、语音与音乐素材。
+            </p>
+          </div>
+          <div class="tool-meta">
+            <button class="tool-help-button" type="button" data-tutorial-open>教程</button>
+            <span id="file-count">音频数：0</span>
+            <span id="output-count">已转换：0</span>
+          </div>
+        </section>
+
+        <section class="audio-layout">
+          <aside class="splitter-sidebar" aria-label="音频转换设置">
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>源音频</span>
+                <button class="tiny-button" id="clear-files" type="button" disabled>清空</button>
+              </div>
+              <label class="drop-zone audio-drop-zone" id="drop-zone">
+                <input id="audio-input" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.aac,.opus,.webm,.aiff,.aif,.wma" multiple />
+                <span class="drop-copy" id="drop-copy">点击或拖拽音频到此处</span>
+              </label>
+              <div class="file-list" id="file-list" aria-label="已选择音频列表"></div>
+            </section>
+
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>输出设置</span>
+              </div>
+              <label class="setting-field">
+                目标格式
+                <select id="target-format">
+                  <option value="mp3">MP3 - 通用压缩</option>
+                  <option value="wav">WAV - 无压缩 PCM</option>
+                  <option value="ogg">OGG - Vorbis</option>
+                  <option value="flac">FLAC - 无损压缩</option>
+                  <option value="m4a">M4A - AAC</option>
+                  <option value="aac">AAC - 原始音频流</option>
+                  <option value="opus">OPUS - 语音与低码率</option>
+                  <option value="webm">WEBM - Opus 音频</option>
+                  <option value="aiff">AIFF - PCM</option>
+                </select>
+              </label>
+              <label class="setting-field">
+                音频码率
+                <select id="bitrate">
+                  <option value="96k">96k</option>
+                  <option value="128k" selected>128k</option>
+                  <option value="192k">192k</option>
+                  <option value="256k">256k</option>
+                  <option value="320k">320k</option>
+                </select>
+              </label>
+              <p class="setting-note">WAV、FLAC、AIFF 会忽略码率设置。首次转换需要加载 FFmpeg 核心，请稍等片刻。</p>
+            </section>
+
+            <section class="tool-panel action-panel">
+              <button class="button primary full-button" id="convert-files" type="button" disabled>开始转换</button>
+              <button class="button ghost full-button" id="download-zip" type="button" disabled>下载全部 ZIP</button>
+              <p id="tool-status">上传音频后选择目标格式。</p>
+            </section>
+          </aside>
+
+          <section class="preview-workspace converter-workspace" aria-labelledby="converter-workspace-title">
+            <div class="workspace-head">
+              <div>
+                <p class="eyebrow">转换队列</p>
+                <h2 id="converter-workspace-title">等待音频文件</h2>
+              </div>
+              <span class="view-chip" id="overall-progress">0%</span>
+            </div>
+            <div class="converter-progress-wrap" aria-label="整体转换进度">
+              <span id="overall-progress-bar"></span>
+            </div>
+            <div class="conversion-list" id="conversion-list"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="tool-data-footer" id="tool-data">
+        <div>
+          <p class="eyebrow">工具数据</p>
+          <strong>音频格式转换器</strong>
+        </div>
+        <div class="tool-data-grid" aria-label="工具数据统计">
+          <article class="tool-data-card">
+            <span>使用人数</span>
+            <img
+              src="https://visitor-badge.laobi.icu/badge?page_id=gamedevtool.gdt.audio-converter&left_text=使用人数"
+              alt="音频格式转换器使用人数统计"
+              loading="lazy"
+            />
+          </article>
+          <article class="tool-data-card">
+            <span>转换过的音频数量</span>
+            <strong id="processed-count">读取中</strong>
+          </article>
+        </div>
+      </footer>
+
+      <dialog class="tutorial-dialog" id="tutorial-dialog" aria-labelledby="tutorial-title">
+        <div class="tutorial-card">
+          <div class="tutorial-head">
+            <h2 id="tutorial-title">音频格式转换器教程</h2>
+            <button class="tutorial-close" type="button" data-tutorial-close aria-label="关闭教程">×</button>
+          </div>
+          <ol>
+            <li>点击或拖拽上传一个或多个音频文件。</li>
+            <li>选择目标格式和码率。</li>
+            <li>点击“开始转换”，等待队列进度完成。</li>
+            <li>可单独下载每个文件，也可以点击“下载全部 ZIP”批量保存。</li>
+          </ol>
+        </div>
+      </dialog>
+    </div>
+
+    <script type="module" src="./audio-converter.js"></script>
+  </body>
+</html>

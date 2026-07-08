@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GDT 素材处理工具：批量处理透明 PNG，去除四周透明区域，设置 Padding，并统一补成 1:1 方图。"
+    />
+    <title>透明裁边方图器 | GameDevTool</title>
+    <link rel="preload" href="../font/ZLabsRoundPix_12px_M_CN.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="site-shell tool-shell">
+      <header class="site-header" id="top">
+        <div class="tool-header-left">
+          <a class="back-home" href="../index.html#top" aria-label="返回首页">返回首页</a>
+          <a class="brand" href="../index.html#top" aria-label="返回 GameDevTool 首页">
+            <span class="brand-mark">GDT</span>
+            <span class="brand-text">
+              <strong>GameDevTool</strong>
+              <small>素材处理工具</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="site-nav" aria-label="工具导航">
+          <a href="../index.html#tools">工具中心</a>
+          <a href="#tool-data">工具数据</a>
+        </nav>
+      </header>
+
+      <main class="splitter-page">
+        <section class="tool-hero" aria-labelledby="square-title">
+          <div>
+            <p class="eyebrow">素材处理工具</p>
+            <h1 id="square-title">透明裁边方图器</h1>
+            <p>
+              单张或批量上传透明 PNG，自动裁掉四周完全透明区域，再按 Padding 补透明边距，并统一输出 1:1 方形 PNG。
+            </p>
+          </div>
+          <div class="tool-meta">
+            <button class="tool-help-button" type="button" data-tutorial-open>教程</button>
+            <span>PNG-RGBA</span>
+            <span id="file-count">图片数：0</span>
+            <span id="output-count">已处理：0</span>
+          </div>
+        </section>
+
+        <section class="splitter-layout">
+          <aside class="splitter-sidebar" aria-label="透明 PNG 处理设置">
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>源图像</span>
+                <button class="tiny-button" id="clear-files" type="button" disabled>清空</button>
+              </div>
+              <label class="drop-zone batch-drop-zone" id="drop-zone">
+                <input id="image-input" type="file" accept="image/png" multiple />
+                <span class="drop-copy" id="drop-copy">点击或拖拽透明 PNG 到此处</span>
+              </label>
+              <div class="file-list" id="file-list"></div>
+            </section>
+
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>输出设置</span>
+              </div>
+              <label class="setting-field">
+                Padding 像素
+                <input id="padding-input" type="number" min="0" max="2048" value="8" />
+              </label>
+              <label class="toggle-field">
+                <input id="square-mode" type="checkbox" checked />
+                <span>保持 1:1 方图</span>
+              </label>
+              <p class="setting-note">关闭后只输出“裁边后 + Padding”的实际尺寸。</p>
+            </section>
+
+            <section class="tool-panel action-panel">
+              <button class="button ghost full-button" id="download-zip" type="button" disabled>打包下载 ZIP</button>
+              <p id="tool-status">上传透明 PNG 后会自动处理。</p>
+            </section>
+          </aside>
+
+          <section class="preview-workspace" aria-labelledby="preview-title">
+            <div class="workspace-head">
+              <div>
+                <p class="eyebrow">处理预览</p>
+                <h2 id="preview-title">方图输出</h2>
+              </div>
+              <span class="view-chip" id="output-mode-chip">1:1</span>
+            </div>
+            <div class="preview-grid batch-preview-grid" id="preview-grid">
+              <div class="empty-preview">
+                <h3>等待 PNG</h3>
+                <p>上传透明 PNG 后，这里会显示原图参数和方形输出预览。</p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="tool-data-footer" id="tool-data">
+        <div>
+          <p class="eyebrow">工具数据</p>
+          <strong>透明裁边方图器</strong>
+        </div>
+        <div class="tool-data-grid" aria-label="工具数据统计">
+          <article class="tool-data-card">
+            <span>使用人数</span>
+            <img
+              src="https://visitor-badge.laobi.icu/badge?page_id=gamedevtool.gdt.transparent-square&left_text=使用人数"
+              alt="透明裁边方图器使用人数统计"
+              loading="lazy"
+            />
+          </article>
+          <article class="tool-data-card">
+            <span>处理过的图片数量</span>
+            <strong id="processed-count">读取中</strong>
+          </article>
+        </div>
+      </footer>
+
+      <dialog class="tutorial-dialog" id="tutorial-dialog" aria-labelledby="tutorial-title">
+        <div class="tutorial-card">
+          <div class="tutorial-head">
+            <h2 id="tutorial-title">透明裁边方图器教程</h2>
+            <button class="tutorial-close" type="button" data-tutorial-close aria-label="关闭教程">×</button>
+          </div>
+          <ol>
+            <li>点击或拖拽上传一张或多张透明 PNG。</li>
+            <li>工具会自动裁掉四周完全透明区域。</li>
+            <li>设置 Padding 后，会自动重新补边并输出 1:1 方图。</li>
+            <li>可以单张下载，也可以打包下载 ZIP。</li>
+          </ol>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="./transparent-square.js"></script>
+  </body>
+</html>

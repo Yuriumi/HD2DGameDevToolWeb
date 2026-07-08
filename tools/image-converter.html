@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GDT 素材处理工具：批量上传图片，选择目标格式后在浏览器本地转换并下载。"
+    />
+    <title>图片格式转换器 | GameDevTool</title>
+    <link rel="preload" href="../font/ZLabsRoundPix_12px_M_CN.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="site-shell tool-shell">
+      <header class="site-header" id="top">
+        <div class="tool-header-left">
+          <a class="back-home" href="../index.html#top" aria-label="返回首页">返回首页</a>
+          <a class="brand" href="../index.html#top" aria-label="返回 GameDevTool 首页">
+            <span class="brand-mark">GDT</span>
+            <span class="brand-text">
+              <strong>GameDevTool</strong>
+              <small>素材处理</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="site-nav" aria-label="工具导航">
+          <a href="../index.html#tools">工具中心</a>
+          <a href="#tool-data">工具数据</a>
+        </nav>
+      </header>
+
+      <main class="splitter-page">
+        <section class="tool-hero" aria-labelledby="image-converter-title">
+          <div>
+            <p class="eyebrow">素材处理工具</p>
+            <h1 id="image-converter-title">图片格式转换器</h1>
+            <p>
+              批量上传图片，转换为 PNG、JPG、WebP、AVIF 或 BMP。所有处理在浏览器本地完成，适合整理游戏素材与发布资源。
+            </p>
+          </div>
+          <div class="tool-meta">
+            <button class="tool-help-button" type="button" data-tutorial-open>教程</button>
+            <span id="file-count">图片数：0</span>
+            <span id="output-count">已转换：0</span>
+          </div>
+        </section>
+
+        <section class="audio-layout">
+          <aside class="splitter-sidebar" aria-label="图片转换设置">
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>源图片</span>
+                <button class="tiny-button" id="clear-files" type="button" disabled>清空</button>
+              </div>
+              <label class="drop-zone batch-drop-zone" id="drop-zone">
+                <input id="image-input" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.avif,.bmp,.gif,.svg,.tif,.tiff" multiple />
+                <span class="drop-copy" id="drop-copy">点击或拖拽图片到此处</span>
+              </label>
+              <div class="file-list" id="file-list" aria-label="已选择图片列表"></div>
+            </section>
+
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>输出设置</span>
+              </div>
+              <label class="setting-field">
+                目标格式
+                <select id="target-format">
+                  <option value="png">PNG - 保留透明</option>
+                  <option value="jpg">JPG - 通用压缩</option>
+                  <option value="webp">WebP - 体积较小</option>
+                  <option value="avif">AVIF - 高压缩</option>
+                  <option value="bmp">BMP - 无压缩位图</option>
+                </select>
+              </label>
+              <label class="setting-field">
+                <span class="setting-field-head">
+                  <span>输出质量</span>
+                  <strong id="quality-label">90%</strong>
+                </span>
+                <input id="quality-input" type="range" min="1" max="100" value="90" />
+              </label>
+              <label class="setting-field">
+                <span class="setting-field-head">
+                  <span>透明背景填充色</span>
+                  <strong id="background-color-label">#ffffff</strong>
+                </span>
+                <input id="background-color" class="color-input" type="color" value="#ffffff" />
+              </label>
+              <p class="setting-note">JPG 和 BMP 不支持透明，会使用填充色。GIF 只转换当前静态画面；TIFF 是否可读取取决于浏览器支持。</p>
+            </section>
+
+            <section class="tool-panel action-panel">
+              <button class="button primary full-button" id="convert-files" type="button" disabled>开始转换</button>
+              <button class="button ghost full-button" id="download-zip" type="button" disabled>下载全部 ZIP</button>
+              <p id="tool-status">上传图片后选择目标格式。</p>
+            </section>
+          </aside>
+
+          <section class="preview-workspace converter-workspace" aria-labelledby="converter-workspace-title">
+            <div class="workspace-head">
+              <div>
+                <p class="eyebrow">转换队列</p>
+                <h2 id="converter-workspace-title">等待图片文件</h2>
+              </div>
+              <span class="view-chip" id="overall-progress">0%</span>
+            </div>
+            <div class="converter-progress-wrap" aria-label="整体转换进度">
+              <span id="overall-progress-bar"></span>
+            </div>
+            <div class="conversion-list" id="conversion-list"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="tool-data-footer" id="tool-data">
+        <div>
+          <p class="eyebrow">工具数据</p>
+          <strong>图片格式转换器</strong>
+        </div>
+        <div class="tool-data-grid" aria-label="工具数据统计">
+          <article class="tool-data-card">
+            <span>使用人数</span>
+            <img
+              src="https://visitor-badge.laobi.icu/badge?page_id=gamedevtool.gdt.image-converter&left_text=使用人数"
+              alt="图片格式转换器使用人数统计"
+              loading="lazy"
+            />
+          </article>
+          <article class="tool-data-card">
+            <span>转换过的图片数量</span>
+            <strong id="processed-count">读取中</strong>
+          </article>
+        </div>
+      </footer>
+
+      <dialog class="tutorial-dialog" id="tutorial-dialog" aria-labelledby="tutorial-title">
+        <div class="tutorial-card">
+          <div class="tutorial-head">
+            <h2 id="tutorial-title">图片格式转换器教程</h2>
+            <button class="tutorial-close" type="button" data-tutorial-close aria-label="关闭教程">×</button>
+          </div>
+          <ol>
+            <li>点击或拖拽上传一个或多个图片文件。</li>
+            <li>选择目标格式，按需要调整质量和透明填充色。</li>
+            <li>点击“开始转换”，等待队列进度完成。</li>
+            <li>可单独下载每张图片，也可以点击“下载全部 ZIP”批量保存。</li>
+          </ol>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="./image-converter.js"></script>
+  </body>
+</html>

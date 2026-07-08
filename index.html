@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GameDevTool（GDT）是面向游戏开发者的中文工具网站，提供策划、数值、美术、音频、构建与协作相关工具。"
+    />
+    <title>GameDevTool | GDT 游戏开发工具站</title>
+    <link rel="preload" href="./font/ZLabsRoundPix_12px_M_CN.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label="GameDevTool 首页">
+          <span class="brand-mark">GDT</span>
+          <span class="brand-text">
+            <strong>GameDevTool</strong>
+            <small>游戏开发工具站</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#model-share">模型分享</a>
+          <a href="#stats">站点数据</a>
+          <a href="#comments">留言评论</a>
+          <a href="#links">友情链接</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">为游戏开发流程而生</p>
+            <h1 id="hero-title">GameDevTool</h1>
+            <p class="hero-subtitle">
+              GDT 将逐步收纳策划、数值、美术、音频、构建与协作工具，让游戏开发中的小任务变得更快、更清楚、更可靠。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#tools">进入工具中心</a>
+              <a class="button ghost" href="#comments">留下建议</a>
+            </div>
+          </div>
+
+          <figure class="hero-art">
+            <img src="./assets/hero-gdt.png" alt="像素风游戏开发工具工作台" />
+          </figure>
+        </section>
+
+        <section class="section model-share-section" id="model-share" aria-labelledby="model-share-title">
+          <div class="model-share-inner">
+            <div class="section-heading">
+              <p class="eyebrow">社区资源</p>
+              <h2 id="model-share-title">模型分享</h2>
+            </div>
+
+            <div class="model-share-layout">
+              <div class="model-share-copy">
+                <h3>开源与免费模型资源</h3>
+                <p>收纳适合游戏开发参考、展示与取用的免费模型，默认采用 CC BY 4.0 署名协议标注。</p>
+                <a class="button primary" href="./models.html">进入模型库</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="tools" aria-labelledby="tools-title">
+          <div class="section-heading">
+            <p class="eyebrow">功能入口</p>
+            <h2 id="tools-title">工具中心</h2>
+          </div>
+
+          <div class="tool-categories">
+            <section class="tool-category" aria-labelledby="asset-tools-title">
+              <div class="category-heading">
+                <h3 id="asset-tools-title">素材处理</h3>
+                <span>3 个工具</span>
+              </div>
+              <div class="tool-grid">
+                <a class="tool-card is-live" href="./tools/material-splitter.html" aria-label="素材处理工具，明度图层拆分器">
+                  <span class="tool-status live">可使用</span>
+                  <h3>素材明度拆分器</h3>
+                  <p>上传像素图或素材图，按明度范围拆分透明图层，支持预览、单图下载和 ZIP 打包。</p>
+                </a>
+                <a class="tool-card is-live" href="./tools/transparent-square.html" aria-label="素材处理工具，透明裁边方图器">
+                  <span class="tool-status live">可使用</span>
+                  <h3>透明裁边方图器</h3>
+                  <p>批量处理透明 PNG，裁去四周透明边，设置 Padding 后统一补成 1:1 方图。</p>
+                </a>
+                <a class="tool-card is-live" href="./tools/image-converter.html" aria-label="素材处理工具，图片格式转换器">
+                  <span class="tool-status live">可使用</span>
+                  <h3>图片格式转换器</h3>
+                  <p>批量上传图片，转换为 PNG、JPG、WebP、AVIF 或 BMP，支持单张与 ZIP 下载。</p>
+                </a>
+              </div>
+            </section>
+
+            <section class="tool-category" aria-labelledby="audio-tools-title">
+              <div class="category-heading">
+                <h3 id="audio-tools-title">音频工具</h3>
+                <span>2 个工具</span>
+              </div>
+              <div class="tool-grid">
+                <a class="tool-card is-live" href="./tools/audio-cutter.html" aria-label="音频工具，音频片段裁切器">
+                  <span class="tool-status live">可使用</span>
+                  <h3>音频片段裁切器</h3>
+                  <p>上传或拖拽音频，预览波形，选择起止片段并导出裁切后的 WAV 音频。</p>
+                </a>
+                <a class="tool-card is-live" href="./tools/audio-converter.html" aria-label="音频工具，音频格式转换器">
+                  <span class="tool-status live">可使用</span>
+                  <h3>音频格式转换器</h3>
+                  <p>批量上传音频，选择 MP3、WAV、OGG、FLAC、M4A 等格式，在浏览器本地转换并下载。</p>
+                </a>
+              </div>
+            </section>
+
+            <section class="tool-category" aria-labelledby="coming-tools-title">
+              <div class="category-heading">
+                <h3 id="coming-tools-title">开发预告</h3>
+                <span>4 个方向</span>
+              </div>
+              <div class="tool-grid">
+                <a class="tool-card" href="#" aria-label="策划工具，开发中">
+                  <span class="tool-status">开发中</span>
+                  <h3>策划工具</h3>
+                  <p>任务拆分、关卡表、道具配置、剧情节点与版本需求整理。</p>
+                </a>
+                <a class="tool-card" href="#" aria-label="数值工具，开发中">
+                  <span class="tool-status">开发中</span>
+                  <h3>数值工具</h3>
+                  <p>公式试算、曲线预览、成长表生成、平衡性检查。</p>
+                </a>
+                <a class="tool-card" href="#" aria-label="构建工具，开发中">
+                  <span class="tool-status">开发中</span>
+                  <h3>构建工具</h3>
+                  <p>打包检查、版本号生成、发布清单、平台差异记录。</p>
+                </a>
+                <a class="tool-card" href="#" aria-label="团队协作，开发中">
+                  <span class="tool-status">开发中</span>
+                  <h3>团队协作</h3>
+                  <p>开发日志、评审备注、风险看板、里程碑与复盘模板。</p>
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section stats-section" id="stats" aria-labelledby="stats-title">
+          <div class="section-heading">
+            <p class="eyebrow">站点数据</p>
+            <h2 id="stats-title">访问与运营记录</h2>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-panel">
+              <span class="stat-label">访问人数</span>
+              <div class="visitor-badge-wrap">
+                <img
+                  src="https://visitor-badge.laobi.icu/badge?page_id=gamedevtool.gdt.home&left_text=访问人数"
+                  alt="GameDevTool 访问人数统计"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <article class="stat-panel">
+              <span class="stat-label">运营时长</span>
+              <strong class="runtime" id="runtime">计算中</strong>
+            </article>
+
+            <article class="stat-panel">
+              <span class="stat-label">上线基准</span>
+              <strong>2026.07.05</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="section comments-section" id="comments" aria-labelledby="comments-title">
+          <div class="section-heading">
+            <p class="eyebrow">留言评论</p>
+            <h2 id="comments-title">为 GDT 留下想法</h2>
+          </div>
+
+          <div class="comment-host">
+            <div class="comment-placeholder">
+              <h3>评论功能预留</h3>
+              <p>这里会在后续版本接入正式评论系统，当前暂不加载第三方评论插件。</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer" id="links">
+        <div>
+          <strong>GameDevTool · GDT</strong>
+          <p>持续建设中的中文游戏开发工具站。</p>
+        </div>
+        <div class="friend-links" aria-label="友情链接">
+          <span>友情链接</span>
+          <a href="#" aria-label="友情链接预留一">预留链接一</a>
+          <a href="#" aria-label="友情链接预留二">预留链接二</a>
+          <a href="#" aria-label="申请友情链接">申请友链</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

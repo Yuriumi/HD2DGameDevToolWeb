@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GDT 音频工具：上传音频并预览波形，选取片段后裁切下载。"
+    />
+    <title>音频片段裁切器 | GameDevTool</title>
+    <link rel="preload" href="../font/ZLabsRoundPix_12px_M_CN.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="site-shell tool-shell">
+      <header class="site-header" id="top">
+        <div class="tool-header-left">
+          <a class="back-home" href="../index.html#top" aria-label="返回首页">返回首页</a>
+          <a class="brand" href="../index.html#top" aria-label="返回 GameDevTool 首页">
+            <span class="brand-mark">GDT</span>
+            <span class="brand-text">
+              <strong>GameDevTool</strong>
+              <small>音频工具</small>
+            </span>
+          </a>
+        </div>
+
+        <nav class="site-nav" aria-label="工具导航">
+          <a href="../index.html#tools">工具中心</a>
+          <a href="#tool-data">工具数据</a>
+        </nav>
+      </header>
+
+      <main class="splitter-page audio-page">
+        <section class="tool-hero" aria-labelledby="audio-title">
+          <div>
+            <p class="eyebrow">音频工具</p>
+            <h1 id="audio-title">音频片段裁切器</h1>
+            <p>
+              上传一段音频，查看波形并拖拽选择片段。可以预览选区，最后导出裁切后的 WAV 音频。
+            </p>
+          </div>
+          <div class="tool-meta">
+            <button class="tool-help-button" type="button" data-tutorial-open>教程</button>
+            <span id="audio-format">未载入音频</span>
+            <span id="audio-duration">时长：0.00s</span>
+          </div>
+        </section>
+
+        <section class="audio-layout">
+          <aside class="splitter-sidebar" aria-label="音频裁切设置">
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>源音频</span>
+                <button class="tiny-button" id="clear-audio" type="button" disabled>清空</button>
+              </div>
+              <label class="drop-zone audio-drop-zone" id="drop-zone">
+                <input id="audio-input" type="file" accept="audio/*" />
+                <span class="drop-copy" id="drop-copy">点击或拖拽音频到此处</span>
+              </label>
+              <div class="audio-file-meta" id="audio-file-meta">暂无音频</div>
+            </section>
+
+            <section class="tool-panel">
+              <div class="panel-title">
+                <span>裁切范围</span>
+              </div>
+              <div class="time-field-grid">
+                <label class="setting-field">
+                  起点 秒
+                  <input id="start-time" type="number" min="0" value="0" step="0.01" disabled />
+                </label>
+                <label class="setting-field">
+                  终点 秒
+                  <input id="end-time" type="number" min="0" value="0" step="0.01" disabled />
+                </label>
+              </div>
+              <p class="setting-note">在波形图上滚轮缩放，鼠标左键按住绿色左右边界调整范围。</p>
+            </section>
+
+            <section class="tool-panel action-panel">
+              <button class="button primary full-button" id="play-selection" type="button" disabled>预览选区</button>
+              <button class="button ghost full-button" id="download-clip" type="button" disabled>下载裁切片段</button>
+              <p id="tool-status">上传音频后开始裁切。</p>
+            </section>
+          </aside>
+
+          <section class="preview-workspace audio-workspace" aria-labelledby="wave-title">
+            <div class="workspace-head">
+              <div>
+                <p class="eyebrow">波形预览</p>
+                <h2 id="wave-title">选择音频片段</h2>
+              </div>
+              <div class="waveform-tools" aria-label="波形显示控制">
+                <div class="zoom-control" aria-live="polite">
+                  <span>滚轮缩放</span>
+                  <strong id="wave-zoom-label">1.0x</strong>
+                </div>
+                <span class="view-chip" id="selection-chip">0.00s - 0.00s</span>
+              </div>
+            </div>
+            <div class="waveform-shell">
+              <canvas id="waveform-canvas" width="1200" height="320" aria-label="音频波形图"></canvas>
+              <div class="waveform-hint" id="waveform-hint">上传音频后显示波形</div>
+            </div>
+            <audio id="audio-player" controls></audio>
+          </section>
+        </section>
+      </main>
+
+      <footer class="tool-data-footer" id="tool-data">
+        <div>
+          <p class="eyebrow">工具数据</p>
+          <strong>音频片段裁切器</strong>
+        </div>
+        <div class="tool-data-grid" aria-label="工具数据统计">
+          <article class="tool-data-card">
+            <span>使用人数</span>
+            <img
+              src="https://visitor-badge.laobi.icu/badge?page_id=gamedevtool.gdt.audio-cutter&left_text=使用人数"
+              alt="音频片段裁切器使用人数统计"
+              loading="lazy"
+            />
+          </article>
+          <article class="tool-data-card">
+            <span>裁切过的音频数量</span>
+            <strong id="processed-count">读取中</strong>
+          </article>
+        </div>
+      </footer>
+
+      <dialog class="tutorial-dialog" id="tutorial-dialog" aria-labelledby="tutorial-title">
+        <div class="tutorial-card">
+          <div class="tutorial-head">
+            <h2 id="tutorial-title">音频片段裁切器教程</h2>
+            <button class="tutorial-close" type="button" data-tutorial-close aria-label="关闭教程">×</button>
+          </div>
+          <ol>
+            <li>点击或拖拽上传一段音频。</li>
+            <li>在波形图上滚动鼠标滚轮放大或缩小，放大后可横向滚动查看细节。</li>
+            <li>鼠标左键按住绿色左边界或右边界，分别调整裁切起点和终点。</li>
+            <li>也可以手动输入起点和终点秒数，并点击“预览选区”。</li>
+            <li>确认后点击“下载裁切片段”，导出 WAV 文件。</li>
+          </ol>
+        </div>
+      </dialog>
+    </div>
+
+    <script src="./audio-cutter.js"></script>
+  </body>
+</html>
