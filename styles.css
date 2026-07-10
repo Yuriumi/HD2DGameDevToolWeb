@@ -285,11 +285,14 @@ p {
   padding-left: clamp(22px, 4vw, 58px);
 }
 
-.model-share-layout {
-  max-width: 720px;
+.resource-share-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 920px;
 }
 
-.model-share-copy {
+.resource-share-card {
   display: grid;
   align-content: start;
   justify-items: start;
@@ -299,14 +302,85 @@ p {
   padding: 22px;
 }
 
-.model-share-copy p {
+.resource-share-card p {
   max-width: 540px;
+}
+
+.resource-share-mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid rgba(96, 211, 148, 0.45);
+  background: rgba(96, 211, 148, 0.12);
+  color: var(--mint);
+  font-size: 12px;
 }
 
 .model-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.sprite-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sprite-card {
+  display: grid;
+  grid-template-rows: 260px auto;
+  border: 1px solid var(--line);
+  background: rgba(23, 26, 29, 0.86);
+  overflow: hidden;
+}
+
+.sprite-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%),
+    #0f1114;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-size: 20px 20px;
+}
+
+.sprite-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.sprite-preview.is-rendered img {
+  display: none;
+}
+
+.sprite-preview canvas {
+  position: absolute;
+  inset: 4px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.sprite-info {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+}
+
+.sprite-info .tiny-button {
+  justify-self: start;
 }
 
 .model-card {
@@ -561,6 +635,10 @@ p {
     padding-inline: 0;
   }
 
+  .resource-share-grid {
+    grid-template-columns: 1fr;
+  }
+
   .tool-header-left {
     align-items: flex-start;
     flex-direction: column;
@@ -582,6 +660,10 @@ p {
   }
 
   .model-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sprite-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1443,6 +1525,10 @@ p {
   }
 
   .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sprite-grid {
     grid-template-columns: 1fr;
   }
 }
