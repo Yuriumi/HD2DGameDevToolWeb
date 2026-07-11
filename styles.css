@@ -1888,8 +1888,8 @@ p {
 .resource-share-card:nth-child(2)::after {
   background-color: #0b0f0e;
   background-image:
-    url("./assets/sprites/铁匠.png"),
-    url("./assets/sprites/酒馆老板娘.png"),
+    url("https://free.picui.cn/free/20260711/001e051c8a9aa0de58602200fbb02a55.png"),
+    url("https://free.picui.cn/free/20260711/ac298608171a8d5e82fa3a9346d3dc91.png"),
     linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%);
   background-position: 22% 62%, 78% 62%, 0 0, 0 10px;
@@ -2088,9 +2088,9 @@ p {
 .sprites-page .resource-hero::after {
   background-color: #101615;
   background-image:
-    url("./assets/sprites/剑客.png"),
-    url("./assets/sprites/酒馆老板娘.png"),
-    url("./assets/sprites/衙役.png"),
+    url("https://free.picui.cn/free/20260711/3fc5e867e37e5bd9696305f5cf32669d.png"),
+    url("https://free.picui.cn/free/20260711/ac298608171a8d5e82fa3a9346d3dc91.png"),
+    url("https://free.picui.cn/free/20260711/996959430d5d022652f17e37c82a3379.png"),
     linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
   background-position: 12% 62%, 50% 58%, 88% 62%, 0 0, 0 11px;
