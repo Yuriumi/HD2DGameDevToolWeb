@@ -383,6 +383,170 @@ p {
   justify-self: start;
 }
 
+.sprite-catalog-toolbar {
+  position: sticky;
+  top: 88px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(15, 21, 20, 0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-small);
+}
+
+.sprite-sort-control,
+.sprite-catalog-summary,
+.sprite-actions,
+.sprite-pagination,
+.page-numbers {
+  display: flex;
+  align-items: center;
+}
+
+.sprite-sort-control {
+  min-width: 0;
+  gap: 10px;
+}
+
+.catalog-control-label,
+.sprite-catalog-summary span,
+.sprite-download-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.catalog-control-label {
+  white-space: nowrap;
+}
+
+.sprite-sort-segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(88px, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}
+
+.sprite-sort-segments button,
+.sort-direction-button,
+.sprite-pagination button {
+  min-height: 36px;
+  border: 0;
+  background: #111716;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+
+.sprite-sort-segments button {
+  padding: 0 12px;
+  border-right: 1px solid var(--line);
+}
+
+.sprite-sort-segments button:last-child {
+  border-right: 0;
+}
+
+.sprite-sort-segments button:hover,
+.sprite-sort-segments button:focus-visible,
+.sort-direction-button:hover,
+.sort-direction-button:focus-visible,
+.sprite-pagination button:hover:not(:disabled),
+.sprite-pagination button:focus-visible {
+  color: var(--text);
+  background: #1a2421;
+  outline: none;
+}
+
+.sprite-sort-segments button.is-active {
+  background: var(--mint);
+  color: #0a1511;
+}
+
+.sort-direction-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 82px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}
+
+.sort-direction-button [data-direction-icon] {
+  color: var(--mint);
+  font-size: 16px;
+}
+
+.sprite-catalog-summary {
+  flex: 0 0 auto;
+  gap: 12px;
+}
+
+.sprite-catalog-summary strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.sprite-actions {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sprite-actions .tiny-button {
+  flex: 0 0 auto;
+}
+
+.sprite-download-count {
+  min-width: 66px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tiny-button.is-downloading {
+  opacity: 0.64;
+  pointer-events: none;
+}
+
+.sprite-pagination {
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.page-numbers {
+  gap: 8px;
+}
+
+.sprite-pagination button {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}
+
+.sprite-pagination button[aria-current="page"] {
+  border-color: var(--mint);
+  background: rgba(114, 223, 178, 0.12);
+  color: var(--mint);
+}
+
+.sprite-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
 .model-card {
   display: grid;
   align-content: start;
@@ -2031,6 +2195,73 @@ p {
   padding: 12px;
 }
 
+#waline {
+  min-height: 250px;
+  padding: 22px 26px;
+  --waline-theme-color: var(--mint);
+  --waline-active-color: #98e9ca;
+  --waline-color: var(--text);
+  --waline-bg-color: transparent;
+  --waline-bg-color-light: rgba(9, 14, 13, 0.72);
+  --waline-bg-color-hover: rgba(114, 223, 178, 0.08);
+  --waline-border-color: var(--line-strong);
+  --waline-disable-bg-color: rgba(255, 255, 255, 0.04);
+  --waline-disable-color: var(--muted);
+  --waline-code-bg-color: #090d0c;
+  --waline-bq-color: rgba(114, 223, 178, 0.08);
+  --waline-info-bg-color: rgba(114, 223, 178, 0.06);
+  --waline-info-color: var(--muted);
+}
+
+#waline .wl-container {
+  font-family: "GDT Pixel", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+#waline .wl-panel,
+#waline .wl-card {
+  border-radius: 4px;
+}
+
+#waline .wl-editor {
+  min-height: 132px;
+  color: var(--text);
+}
+
+#waline .wl-input,
+#waline .wl-editor {
+  font-family: inherit;
+}
+
+#waline .wl-btn {
+  border-radius: 3px;
+  font-family: inherit;
+}
+
+#waline .wl-btn.primary {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: #07110d;
+}
+
+#waline .wl-btn.primary:hover {
+  border-color: #98e9ca;
+  background: #98e9ca;
+}
+
+.comment-loading,
+.comment-error {
+  min-height: 206px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.comment-error {
+  color: var(--amber);
+}
+
 .comment-placeholder {
   min-height: 160px;
   border-color: var(--line-strong);
@@ -2572,7 +2803,59 @@ p {
     padding: 20px;
   }
 
+  .comment-host {
+    padding: 8px;
+  }
+
+  #waline {
+    padding: 12px;
+  }
+
   .tool-data-grid {
     min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .sprite-catalog-toolbar {
+    position: static;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sprite-sort-control {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .catalog-control-label {
+    width: 100%;
+  }
+
+  .sprite-sort-segments {
+    flex: 1 1 260px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sprite-sort-segments button {
+    min-width: 0;
+    padding-inline: 7px;
+  }
+
+  .sprite-catalog-summary {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sprite-sort-segments {
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .sort-direction-button {
+    margin-left: auto;
   }
 }

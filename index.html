@@ -9,6 +9,7 @@
     />
     <title>GameDevTool | GDT 游戏开发工具站</title>
     <link rel="preload" href="./font/ZLabsRoundPix_12px_M_CN.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body class="home-page">
@@ -192,9 +193,8 @@
           </div>
 
           <div class="comment-host">
-            <div class="comment-placeholder">
-              <h3>评论功能预留</h3>
-              <p>这里会在后续版本接入正式评论系统，当前暂不加载第三方评论插件。</p>
+            <div id="waline">
+              <p class="comment-loading">评论区正在连接...</p>
             </div>
           </div>
         </section>
@@ -215,5 +215,27 @@
     </div>
 
     <script src="./script.js"></script>
+    <script type="module">
+      const walineHost = document.querySelector("#waline");
+
+      import("https://unpkg.com/@waline/client@v3/dist/waline.js")
+        .then(({ init }) => {
+          init({
+            el: walineHost,
+            serverURL: "https://waline.sadaharu.top",
+            path: "/",
+            lang: "zh-CN",
+            login: "enable",
+            requiredMeta: ["nick"],
+            wordLimit: [1, 1000],
+            pageview: false,
+            imageUploader: false,
+            search: false,
+          });
+        })
+        .catch(() => {
+          walineHost.innerHTML = '<p class="comment-error">评论区暂时无法连接，请稍后再试。</p>';
+        });
+    </script>
   </body>
 </html>

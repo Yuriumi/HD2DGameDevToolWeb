@@ -49,6 +49,25 @@
             <h2 id="sprite-list-title">免费精灵图素材</h2>
           </div>
 
+          <div class="sprite-catalog-toolbar" aria-label="素材排序与分页设置">
+            <div class="sprite-sort-control">
+              <span class="catalog-control-label">排序方式</span>
+              <div class="sprite-sort-segments" role="group" aria-label="选择素材排序方式">
+                <button type="button" data-sprite-sort="downloads" aria-pressed="true">下载次数</button>
+                <button type="button" data-sprite-sort="latest" aria-pressed="false">最新上传</button>
+                <button type="button" data-sprite-sort="random" aria-pressed="false">随机</button>
+              </div>
+              <button class="sort-direction-button" type="button" data-sort-direction aria-label="切换为正序">
+                <span data-direction-icon aria-hidden="true">↓</span>
+                <span data-direction-label>倒序</span>
+              </button>
+            </div>
+            <div class="sprite-catalog-summary">
+              <strong data-catalog-range>1-20 / 33</strong>
+              <span data-count-source>统计服务连接中</span>
+            </div>
+          </div>
+
           <div class="sprite-grid">
             <article class="sprite-card">
               <div class="sprite-preview">
@@ -523,6 +542,12 @@
               </div>
             </article>
           </div>
+
+          <nav class="sprite-pagination" aria-label="素材分页">
+            <button type="button" data-page-previous aria-label="上一页">←</button>
+            <div class="page-numbers" data-page-numbers></div>
+            <button type="button" data-page-next aria-label="下一页">→</button>
+          </nav>
         </section>
       </main>
 
@@ -540,31 +565,6 @@
       </footer>
     </div>
     <script>
-      function setupRemoteDownloads() {
-        document.querySelectorAll(".sprite-info a[download]").forEach((link) => {
-          const targetUrl = new URL(link.href, window.location.href);
-          if (targetUrl.origin === window.location.origin) return;
-
-          link.addEventListener("click", async (event) => {
-            event.preventDefault();
-
-            try {
-              const response = await fetch(targetUrl.href, { mode: "cors" });
-              if (!response.ok) throw new Error(`下载失败：${response.status}`);
-
-              const objectUrl = URL.createObjectURL(await response.blob());
-              const downloader = document.createElement("a");
-              downloader.href = objectUrl;
-              downloader.download = link.getAttribute("download") || "GDT-素材.png";
-              downloader.click();
-              window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-            } catch (error) {
-              window.open(targetUrl.href, "_blank", "noopener,noreferrer");
-            }
-          });
-        });
-      }
-
       function drawTrimmedSprite(image) {
         const preview = image.closest(".sprite-preview");
         if (!preview || !image.naturalWidth || !image.naturalHeight) return;
@@ -646,12 +646,12 @@
         });
       }
 
-      setupRemoteDownloads();
       renderSpritePreviews();
       window.addEventListener("resize", () => {
         window.clearTimeout(window.spritePreviewResizeTimer);
         window.spritePreviewResizeTimer = window.setTimeout(renderSpritePreviews, 120);
       });
     </script>
+    <script src="./sprites-catalog.js"></script>
   </body>
 </html>
